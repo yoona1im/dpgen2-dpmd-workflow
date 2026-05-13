@@ -1,0 +1,27 @@
+variable        NSTEPS          equal V_NSTEPS
+variable        TEMP            equal V_TEMP
+variable        THERMO_FREQ     equal V_DUMPFREQ
+variable        TAU_T           equal 0.100000
+
+# Initialization
+units          metal
+dimension      3
+atom_style     atomic
+boundary       p p p
+
+read_data      conf.lmp
+mass             1 15.999
+mass             2 1.008      
+# Interatomic potentials - DeepMD
+pair_style     deepmd
+pair_coeff     * *
+
+timestep       0.001 # ps
+velocity       all create ${TEMP} 1815191 mom yes rot yes dist gaussian
+
+run_style      verlet
+fix            1 all nvt temp ${TEMP} ${TEMP} ${TAU_T}
+thermo_style   custom step temp pe etotal press
+thermo         ${THERMO_FREQ} # Ouput thermodynamic properties
+dump           dpgen_dump
+run            ${NSTEPS}

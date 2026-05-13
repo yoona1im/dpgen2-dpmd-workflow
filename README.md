@@ -47,6 +47,5 @@ See the directory tree above.
 
 ## Notes
 
-This repository uses toy or anonymized data only. Real research datasets are not
-included.
+Research datasets are not included.
 
